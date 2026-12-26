@@ -617,7 +617,9 @@
    ],
    "triangles": 24000,
    "texture_size": "2048",
-   "game_zip": true
+   "game_zip": true,
+   "style": "smooth",
+   "low_poly_triangles": 2500
   },
   "_meta": {
    "title": "TPoseBuildCharacter"
