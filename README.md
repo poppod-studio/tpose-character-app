@@ -34,7 +34,8 @@ Open http://127.0.0.1:8200.
 
 ## Notes
 
-- One character takes about 8 minutes on an RX 7800 XT. Jobs wait in ComfyUI's own queue. With 16 GB of video memory, a job that starts right after another one took 15 minutes, because the earlier models are still loaded.
+- What the picture must look like, with prompts to copy: [the picture](https://github.com/poppod-studio/ComfyUI-TPose-Character/blob/main/docs/picture.md).
+- One character takes about 8 minutes on an RX 7800 XT. Jobs wait in ComfyUI's own queue.
 - Nothing is sent anywhere except to the ComfyUI address you give.
 - The picture is also copied into ComfyUI's `input` folder and the results stay in its `output/3d` folder. **Delete** in the app removes only the app's own copy.
 - After an update of the workflow in ComfyUI-TPose-Character, copy `example_workflows/api/tpose_sheet_to_character.json` over `workflow.json`. Seeds, triangle count and model file names can be changed there too.

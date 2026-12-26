@@ -19,7 +19,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px;border:2px dashed var(--line);border-radius:8px;cursor:pointer;text-align:center;padding:14px;overflow:hidden}
 .drop:hover,.drop.over{border-color:var(--act)}.drop:focus-within{outline:3px solid var(--act);outline-offset:2px}
 .drop img{max-width:100%;max-height:300px;border-radius:4px;background:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}
-ul.need{margin:0 0 18px;padding-left:1.2em;color:var(--soft);font-size:.95rem}ul.need li{margin:3px 0}
+ul.need{margin:0 0 18px;padding-left:1.2em;color:var(--soft);font-size:.95rem}ul.need li{margin:3px 0}ul.need{margin-bottom:8px}.guide{margin:0 0 18px;font-size:.95rem}.guide a{color:var(--act)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 label.f{display:block;font-size:.9rem;color:var(--soft);margin-bottom:4px}
 input[type=text],select{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:12px}
@@ -48,6 +48,7 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8
     <div>
       <h2 data-t="needTitle"></h2>
       <ul class="need"><li data-t="need1"></li><li data-t="need2"></li><li data-t="need3"></li><li data-t="need4"></li></ul>
+      <p class="guide"><a id="guide" target="_blank" rel="noopener" data-t="guide"></a></p>
       <label class="f" for="name" data-t="name"></label><input type="text" id="name" maxlength="40" autocomplete="off">
       <div class="two"><div><label class="f" for="pic" data-t="pic"></label><select id="pic"><option value="smooth" data-t="picSmooth"></option><option value="low poly" data-t="picLow"></option></select></div><div><label class="f" for="look" data-t="look"></label><select id="look"><option value="smooth" data-t="lookSmooth"></option><option value="low poly" data-t="lookLow"></option></select></div></div>
       <button class="go" id="go" disabled data-t="go"></button>
@@ -65,16 +66,16 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8
   <section id="old" hidden><h2 data-t="old"></h2><div class="list" id="list"></div></section>
 </main>
 <script>
-const T={en:{title:'T-Pose Character',drop:'Drop the picture here',dropHint:'or click to choose a file',needTitle:'The picture',need1:'Front, side and back view in one picture',need2:'T-pose: arms straight out to the sides. An A-pose also works',need3:'White background, figures do not touch',need4:'The side view is a strict profile',name:'Name of the character',pic:'The picture is',picSmooth:'softly shaded',picLow:'low poly',look:'Make it',lookSmooth:'smooth',lookLow:'low poly',go:'Make the character',sending:'Sending…',
+const T={en:{title:'T-Pose Character',drop:'Drop the picture here',dropHint:'or click to choose a file',needTitle:'The picture',need1:'Front, side and back view in one picture',need2:'T-pose: arms straight out to the sides. An A-pose also works',need3:'White background, figures do not touch',need4:'The side view is a strict profile',guide:'Example picture and prompts to copy',name:'Name of the character',pic:'The picture is',picSmooth:'softly shaded',picLow:'low poly',look:'Make it',lookSmooth:'smooth',lookLow:'low poly',go:'Make the character',sending:'Sending…',
  ready:'ready',notReady:'not ready',noNodes:'Missing nodes: ',noFiles:'Missing model files: ',
  check:'Check the pose',shape:'Make the shape',materials:'Find the materials',build:'Colours, skeleton, moves',queued:'Waiting for ComfyUI',failed:'Failed',cancelled:'Cancelled',running:'Working',done:'Finished',
  cancel:'Cancel',remove:'Delete',removeAsk:'Delete this character and its files?',zip:'Download game (.zip)',glb:'Download 3D model (.glb)',fbx:'For Unity, Unreal, Blender (.fbx in a zip)',open:'Open the game',measured:'The red dots should sit on shoulders, elbows, wrists, hips, knees and ankles.',old:'Your characters',min:'min',play:'Game with '},
-th:{title:'สร้างตัวละครจากภาพ T-pose',drop:'วางภาพที่นี่',dropHint:'หรือคลิกเพื่อเลือกไฟล์',needTitle:'ภาพที่ใช้ได้',need1:'มีมุมหน้า ข้าง และหลังในภาพเดียว',need2:'ท่า T-pose กางแขนตรงออกข้าง หรือ A-pose ก็ได้',need3:'พื้นขาว ตัวละครไม่แตะกัน',need4:'ภาพข้างหันข้างตรงๆ ไม่เฉียง',name:'ชื่อตัวละคร',pic:'ภาพต้นแบบเป็นแบบ',picSmooth:'แสงเงานุ่ม',picLow:'low poly',look:'ผลลัพธ์',lookSmooth:'ผิวเรียบ',lookLow:'low poly',go:'สร้างตัวละคร',sending:'กำลังส่ง…',
+th:{title:'สร้างตัวละครจากภาพ T-pose',drop:'วางภาพที่นี่',dropHint:'หรือคลิกเพื่อเลือกไฟล์',needTitle:'ภาพที่ใช้ได้',need1:'มีมุมหน้า ข้าง และหลังในภาพเดียว',need2:'ท่า T-pose กางแขนตรงออกข้าง หรือ A-pose ก็ได้',need3:'พื้นขาว ตัวละครไม่แตะกัน',need4:'ภาพข้างหันข้างตรงๆ ไม่เฉียง',guide:'ดูภาพตัวอย่างและ prompt สำหรับคัดลอก',name:'ชื่อตัวละคร',pic:'ภาพต้นแบบเป็นแบบ',picSmooth:'แสงเงานุ่ม',picLow:'low poly',look:'ผลลัพธ์',lookSmooth:'ผิวเรียบ',lookLow:'low poly',go:'สร้างตัวละคร',sending:'กำลังส่ง…',
  ready:'พร้อมใช้',notReady:'ยังไม่พร้อม',noNodes:'ขาด node: ',noFiles:'ขาดไฟล์โมเดล: ',
  check:'ตรวจท่า',shape:'สร้างรูปทรง',materials:'แยกวัสดุ',build:'ลงสี กระดูก ท่าทาง',queued:'รอคิวใน ComfyUI',failed:'ไม่สำเร็จ',cancelled:'ยกเลิกแล้ว',running:'กำลังทำ',done:'เสร็จแล้ว',
  cancel:'ยกเลิก',remove:'ลบ',removeAsk:'ลบตัวละครนี้และไฟล์ทั้งหมดใช่ไหม',zip:'โหลดเกม (.zip)',glb:'โหลดโมเดล 3D (.glb)',fbx:'ใช้ใน Unity, Unreal, Blender (.fbx ใน zip)',open:'เปิดเกม',measured:'จุดแดงควรอยู่ตรงไหล่ ศอก ข้อมือ สะโพก เข่า และข้อเท้า',old:'ตัวละครของคุณ',min:'นาที',play:'เกมของ '}};
 const lang=navigator.language.startsWith('th')?'th':'en',t=T[lang],$=i=>document.getElementById(i),STEPS=['check','shape','materials','build'];
-document.documentElement.lang=lang;document.title=t.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+document.documentElement.lang=lang;$('guide').href='https://github.com/poppod-studio/ComfyUI-TPose-Character/blob/main/docs/picture'+(lang=='th'?'.th.md':'.md');document.title=t.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
 let file=null,current=null,jobs=[],shown='';
 const show=(e,text)=>{e.hidden=!text;e.textContent=text||''};
 async function api(path,opt){let r;try{r=await fetch(path,opt)}catch{throw Error(lang=='th'?'ติดต่อแอปไม่ได้ หน้าต่างโปรแกรมยังเปิดอยู่ไหม':'The app does not answer. Is its window still open?')}const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||r.statusText);return d}

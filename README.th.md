@@ -34,7 +34,8 @@ python app.py
 
 ## ควรรู้
 
-- หนึ่งตัวใช้เวลาราว 8 นาที บน RX 7800 XT ถ้าสั่งหลายตัวจะรอคิวใน ComfyUI บนการ์ดจอ 16 GB งานที่ต่อกันทันทีใช้ราว 15 นาที เพราะโมเดลของงานก่อนยังค้างอยู่
+- ภาพต้นแบบต้องเป็นอย่างไร พร้อม prompt สำหรับคัดลอก: [ภาพต้นแบบ](https://github.com/poppod-studio/ComfyUI-TPose-Character/blob/main/docs/picture.th.md)
+- หนึ่งตัวใช้เวลาราว 8 นาที บน RX 7800 XT ถ้าสั่งหลายตัวจะรอคิวใน ComfyUI
 - แอปส่งข้อมูลไปที่ ComfyUI ที่ระบุเท่านั้น
 - ภาพจะถูกคัดลอกไปที่โฟลเดอร์ `input` ของ ComfyUI และผลงานยังอยู่ที่ `output/3d` ปุ่ม**ลบ**ในแอปลบเฉพาะสำเนาของแอป
 - ถ้า workflow ใน ComfyUI-TPose-Character มีรุ่นใหม่ ให้คัดลอก `example_workflows/api/tpose_sheet_to_character.json` มาทับ `workflow.json`
