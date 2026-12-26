@@ -20,11 +20,12 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .drop:hover,.drop.over{border-color:var(--act)}.drop:focus-within{outline:3px solid var(--act);outline-offset:2px}
 .drop img{max-width:100%;max-height:300px;border-radius:4px;background:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 ul.need{margin:0 0 18px;padding-left:1.2em;color:var(--soft);font-size:.95rem}ul.need li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 label.f{display:block;font-size:.9rem;color:var(--soft);margin-bottom:4px}
-input[type=text]{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:12px}
+input[type=text],select{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:12px}
 button,a.b{display:inline-block;font:inherit;font-weight:600;border-radius:6px;padding:9px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
 button.go,a.go{background:var(--act);border-color:var(--act);color:var(--act-ink)}button:disabled{opacity:.5;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .err{background:var(--bad-bg);color:var(--bad);border-radius:6px;padding:10px 14px;margin:12px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--act);transition:width .8s}
 ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;font-size:.92rem;color:var(--soft)}
@@ -48,6 +49,7 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8
       <h2 data-t="needTitle"></h2>
       <ul class="need"><li data-t="need1"></li><li data-t="need2"></li><li data-t="need3"></li><li data-t="need4"></li></ul>
       <label class="f" for="name" data-t="name"></label><input type="text" id="name" maxlength="40" autocomplete="off">
+      <div class="two"><div><label class="f" for="pic" data-t="pic"></label><select id="pic"><option value="smooth" data-t="picSmooth"></option><option value="low poly" data-t="picLow"></option></select></div><div><label class="f" for="look" data-t="look"></label><select id="look"><option value="smooth" data-t="lookSmooth"></option><option value="low poly" data-t="lookLow"></option></select></div></div>
       <button class="go" id="go" disabled data-t="go"></button>
       <div class="err" id="formErr" role="alert" hidden></div>
     </div>
@@ -63,11 +65,11 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8
   <section id="old" hidden><h2 data-t="old"></h2><div class="list" id="list"></div></section>
 </main>
 <script>
-const T={en:{title:'T-Pose Character',drop:'Drop the picture here',dropHint:'or click to choose a file',needTitle:'The picture',need1:'Front, side and back view in one picture',need2:'T-pose: arms straight out to the sides',need3:'White background, figures do not touch',need4:'The side view looks to the right',name:'Name of the character',go:'Make the character',sending:'Sending…',
+const T={en:{title:'T-Pose Character',drop:'Drop the picture here',dropHint:'or click to choose a file',needTitle:'The picture',need1:'Front, side and back view in one picture',need2:'T-pose: arms straight out to the sides. An A-pose also works',need3:'White background, figures do not touch',need4:'The side view is a strict profile',name:'Name of the character',pic:'The picture is',picSmooth:'softly shaded',picLow:'low poly',look:'Make it',lookSmooth:'smooth',lookLow:'low poly',go:'Make the character',sending:'Sending…',
  ready:'ready',notReady:'not ready',noNodes:'Missing nodes: ',noFiles:'Missing model files: ',
  check:'Check the pose',shape:'Make the shape',materials:'Find the materials',build:'Colours, skeleton, moves',queued:'Waiting for ComfyUI',failed:'Failed',cancelled:'Cancelled',running:'Working',done:'Finished',
  cancel:'Cancel',remove:'Delete',removeAsk:'Delete this character and its files?',zip:'Download game (.zip)',glb:'Download 3D model (.glb)',fbx:'For Unity, Unreal, Blender (.fbx in a zip)',open:'Open the game',measured:'The red dots should sit on shoulders, elbows, wrists, hips, knees and ankles.',old:'Your characters',min:'min',play:'Game with '},
-th:{title:'สร้างตัวละครจากภาพ T-pose',drop:'วางภาพที่นี่',dropHint:'หรือคลิกเพื่อเลือกไฟล์',needTitle:'ภาพที่ใช้ได้',need1:'มีมุมหน้า ข้าง และหลังในภาพเดียว',need2:'ท่า T-pose กางแขนตรงออกข้าง',need3:'พื้นขาว ตัวละครไม่แตะกัน',need4:'ภาพข้างหันหน้าไปทางขวา',name:'ชื่อตัวละคร',go:'สร้างตัวละคร',sending:'กำลังส่ง…',
+th:{title:'สร้างตัวละครจากภาพ T-pose',drop:'วางภาพที่นี่',dropHint:'หรือคลิกเพื่อเลือกไฟล์',needTitle:'ภาพที่ใช้ได้',need1:'มีมุมหน้า ข้าง และหลังในภาพเดียว',need2:'ท่า T-pose กางแขนตรงออกข้าง หรือ A-pose ก็ได้',need3:'พื้นขาว ตัวละครไม่แตะกัน',need4:'ภาพข้างหันข้างตรงๆ ไม่เฉียง',name:'ชื่อตัวละคร',pic:'ภาพต้นแบบเป็นแบบ',picSmooth:'แสงเงานุ่ม',picLow:'low poly',look:'ผลลัพธ์',lookSmooth:'ผิวเรียบ',lookLow:'low poly',go:'สร้างตัวละคร',sending:'กำลังส่ง…',
  ready:'พร้อมใช้',notReady:'ยังไม่พร้อม',noNodes:'ขาด node: ',noFiles:'ขาดไฟล์โมเดล: ',
  check:'ตรวจท่า',shape:'สร้างรูปทรง',materials:'แยกวัสดุ',build:'ลงสี กระดูก ท่าทาง',queued:'รอคิวใน ComfyUI',failed:'ไม่สำเร็จ',cancelled:'ยกเลิกแล้ว',running:'กำลังทำ',done:'เสร็จแล้ว',
  cancel:'ยกเลิก',remove:'ลบ',removeAsk:'ลบตัวละครนี้และไฟล์ทั้งหมดใช่ไหม',zip:'โหลดเกม (.zip)',glb:'โหลดโมเดล 3D (.glb)',fbx:'ใช้ใน Unity, Unreal, Blender (.fbx ใน zip)',open:'เปิดเกม',measured:'จุดแดงควรอยู่ตรงไหล่ ศอก ข้อมือ สะโพก เข่า และข้อเท้า',old:'ตัวละครของคุณ',min:'นาที',play:'เกมของ '}};
@@ -79,11 +81,12 @@ async function api(path,opt){let r;try{r=await fetch(path,opt)}catch{throw Error
 async function status(){try{const s=await api('api/status'),e=$('state');e.className='state'+(s.ok?'':' bad');e.replaceChildren('ComfyUI ',Object.assign(document.createElement('b'),{textContent:s.ok?t.ready:t.notReady}));
   show($('formErr'),s.ok?'':[s.error,s.missing_nodes?.length&&t.noNodes+s.missing_nodes.join(', '),s.missing_files?.length&&t.noFiles+s.missing_files.join(', ')].filter(Boolean).join('\n'))}catch(e){show($('formErr'),e.message)}}
 function pick(f){if(!f)return;file=f;const p=$('preview');if(p.src)URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(f);p.alt=f.name;p.hidden=false;$('dropText').hidden=$('dropHint').hidden=true;$('go').disabled=false;show($('formErr'),'');if(!$('name').value)$('name').value=f.name.replace(/\.\w+$/,'').slice(0,40)}
+$('pic').onchange=e=>{if(e.target.value=='low poly')$('look').value='low poly'};
 $('file').onchange=e=>pick(e.target.files[0]);
 for(const n of['dragenter','dragover'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('over')});
 for(const n of['dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('over')});
 $('drop').addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
-$('go').onclick=async()=>{const b=$('go');b.disabled=true;b.textContent=t.sending;show($('formErr'),'');try{const d=new FormData();d.append('name',$('name').value);d.append('image',file);current=(await api('api/jobs',{method:'POST',body:d})).id;await refresh();$('job').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){show($('formErr'),e.message);refresh()}b.disabled=false;b.textContent=t.go};
+$('go').onclick=async()=>{const b=$('go');b.disabled=true;b.textContent=t.sending;show($('formErr'),'');try{const d=new FormData();d.append('name',$('name').value);d.append('picture',$('pic').value);d.append('style',$('look').value);d.append('image',file);current=(await api('api/jobs',{method:'POST',body:d})).id;await refresh();$('job').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){show($('formErr'),e.message);refresh()}b.disabled=false;b.textContent=t.go};
 const url=(j,k)=>`runs/${j.id}/${j.files[k].split('/').map(encodeURIComponent).join('/')}`,minutes=j=>j.seconds?` · ${(j.seconds/60).toFixed(1)} ${t.min}`:'';
 function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
 function link(text,href,opt={}){return Object.assign(document.createElement('a'),{textContent:text,href,className:'b '+(opt.go?'go':''),target:opt.go||opt.save?'':'_blank'},opt.save?{download:opt.save}:{})}

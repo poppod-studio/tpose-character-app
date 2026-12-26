@@ -7,6 +7,7 @@
 ![the app with a finished character](docs/images/app.jpg)
 
 - checks that ComfyUI has every node and model, and names what is missing
+- lets you say whether the picture is softly shaded or drawn in low poly, and whether the character should be smooth or low poly
 - shows the measured joints after a few seconds, so a bad picture can be cancelled early
 - plays the finished game on the page, with downloads for the zip, the GLB and the FBX (Unity, Unreal, Blender)
 - keeps your earlier characters
@@ -33,7 +34,7 @@ Open http://127.0.0.1:8200.
 
 ## Notes
 
-- One character takes about 8 minutes on an RX 7800 XT. Jobs wait in ComfyUI's own queue.
+- One character takes about 8 minutes on an RX 7800 XT. Jobs wait in ComfyUI's own queue. With 16 GB of video memory, a job that starts right after another one took 15 minutes, because the earlier models are still loaded.
 - Nothing is sent anywhere except to the ComfyUI address you give.
 - The picture is also copied into ComfyUI's `input` folder and the results stay in its `output/3d` folder. **Delete** in the app removes only the app's own copy.
 - After an update of the workflow in ComfyUI-TPose-Character, copy `example_workflows/api/tpose_sheet_to_character.json` over `workflow.json`. Seeds, triangle count and model file names can be changed there too.

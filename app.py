@@ -25,6 +25,7 @@ from aiohttp import web
 HERE = Path(__file__).parent
 MAX_UPLOAD = 40 * 2**20
 STAGES = ("check", "shape", "materials", "build")
+LOOKS = ("smooth", "low poly")
 # seconds per node class, measured once on an RX 7800 XT; only used to make the progress bar move evenly
 SECONDS = json.loads((HERE / "seconds.json").read_text())
 
@@ -131,7 +132,7 @@ class App:
             done += t * .95 * (1 - math.exp(-1.5 * (time.time() - job["node_since"]) / t))
         return min(.99, done / sum(cost.values()))
 
-    async def start(self, image, filename, name):
+    async def start(self, image, filename, name, picture="smooth", style="smooth"):
         nodes, files = await self.missing()
         if nodes or files:
             raise ComfyError("ComfyUI is not ready. " + " ".join(["Missing nodes: " + ", ".join(nodes) + "."] * bool(nodes) + ["Missing model files: " + ", ".join(files) + "."] * bool(files)))
@@ -149,7 +150,8 @@ class App:
             wf = json.loads(json.dumps(self.workflow))
             for n in wf.values():
                 if n["class_type"] == "LoadImage": n["inputs"]["image"] = up["name"]
-                if n["class_type"] == "TPoseSheet": n["inputs"]["name"] = name
+                if n["class_type"] == "TPoseSheet": n["inputs"].update(name=name, picture=picture)
+                if n["class_type"] == "TPoseBuildCharacter": n["inputs"]["style"] = style
             job["client"] = uuid.uuid4().hex
             ws = await self.connect(job)                                         # listen before queueing, or the first messages are lost
             job["prompt"] = (await self.call("/prompt", {"prompt": wf, "client_id": job["client"]}))["prompt_id"]
@@ -286,14 +288,16 @@ class App:
             return web.json_response({"comfy": self.comfy, "ok": False, "error": str(e)})
 
     async def create(self, request):
-        image, filename, name = None, "", "character"
+        image, filename, name, look = None, "", "character", {"picture": "smooth", "style": "smooth"}
         async for part in await request.multipart():
             if part.name == "image": image, filename = await part.read(decode=False), part.filename or ""
             elif part.name == "name": name = (await part.text()).strip()[:40] or name
+            elif part.name in look: look[part.name] = await part.text()
         if not image: return web.json_response({"error": "Choose a picture first."}, status=400)
         if len(image) > MAX_UPLOAD: return web.json_response({"error": "The picture is larger than 40 MB."}, status=400)
+        if not set(look.values()) <= set(LOOKS): return web.json_response({"error": "picture and style must be one of: " + ", ".join(LOOKS)}, status=400)
         try:
-            return web.json_response(self.public(await self.start(bytes(image), filename, name)))
+            return web.json_response(self.public(await self.start(bytes(image), filename, name, **look)))
         except ComfyError as e:
             return web.json_response({"error": str(e)}, status=502)
 

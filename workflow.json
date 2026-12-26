@@ -15,7 +15,8 @@
     "1",
     0
    ],
-   "name": "character"
+   "name": "character",
+   "picture": "smooth"
   },
   "_meta": {
    "title": "TPoseSheet"

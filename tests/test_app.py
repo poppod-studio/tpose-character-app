@@ -137,6 +137,18 @@ def _wait_shape(body):
     return inner
 
 
+@pytest.mark.parametrize("sent,want", [({}, ("smooth", "smooth")), ({"picture": "low poly", "style": "low poly"}, ("low poly", "low poly")), ({"picture": "cubist"}, None)])
+def test_look_reaches_the_workflow(tmp_path, sent, want):
+    async def go():
+        comfy = FakeComfy(); fake = TestServer(comfy.app()); await fake.start_server()
+        async with TestClient(TestServer(A.App(str(fake.make_url("")), tmp_path).server())) as c:
+            f = FormData(); f.add_field("image", b"picture", filename="x.png"); [f.add_field(k, v) for k, v in sent.items()]; r = await c.post("/api/jobs", data=f)
+            if want is None: assert r.status == 400 and "low poly" in (await r.json())["error"] and comfy.prompt is None
+            else: assert r.status == 200 and (comfy.prompt[FIND("TPoseSheet")]["inputs"]["picture"], comfy.prompt[FIND("TPoseBuildCharacter")]["inputs"]["style"]) == want
+        await fake.close()
+    asyncio.run(go())
+
+
 def test_no_comfyui(tmp_path):
     async def go():
         async with TestClient(TestServer(A.App("http://127.0.0.1:9", tmp_path).server())) as c:
